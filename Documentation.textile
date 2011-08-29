@@ -4,11 +4,11 @@ The poker server sends messages to one or all bots about the state of the curren
 
 @<table-id>:<round-index>:<info>[:parameter*]@
 
-where @info@ is one of @NEW_GAME@, @DEAL@, @COLLECT_MOVE@, @MOVE@, @NEXT_BET_ROUND@, @WINNERS@, @SHUTDOWN@.
+where @<info>@ is one of @NEW_GAME@, @DEAL@, @COLLECT_MOVE@, @MOVE@, @NEXT_BET_ROUND@, @WINNERS@, @SHUTDOWN@.
 
 The meaning of these tokens are explained in the following table:
 
-|_. @info@|_. Description|_.Receiver|_. Parameter Index|_. @parameter@|
+|_. @<info>@|_. Description|_.Receiver|_. Parameter Index|_. @<parameter>@|
 |@NEW_GAME@|A new game begins|All bots|0..n|The names of all bots, separated by @:@|
 |@DEAL@|Your bot is dealt one card|Only your bot|0|A card, like @Ah@|
 |@COLLECT_MOVE@|Your bot is asked to make a move|Only your bot|0|An UUID|

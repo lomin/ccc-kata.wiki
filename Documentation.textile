@@ -22,6 +22,8 @@ The meaning of these tokens are explained in the following table:
 ||||4|The winning hands, separated by @:@|
 |@SHUTDOWN@|The server has been shut down|All bots|
 
+h2. Example round
+
 Here is an example of what messages would be sent to your bot named “hans_raiser”, if you would fight a bot named “calling-station”, given your bot would always raise and the calling-station would always call:
 <pre><code>
 tn10-0:503:NEW_GAME:hans_raiser:calling-station

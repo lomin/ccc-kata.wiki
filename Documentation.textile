@@ -12,7 +12,7 @@ The meaning of these tokens are explained in the following table:
 |@NEW_GAME@|A new game begins|All bots|0..n|The names of all bots, separated by @:@|
 |@DEAL@|Your bot is dealt one card|Only your bot|0|A card, like @Ah@|
 |@COLLECT_MOVE@|Your bot is asked to make a move|Only your bot|0|An UUID|
-|@MOVE@|A bot has made a move, like call, check, raise or fold|All bots|0|The name of the bot|
+|@MOVE@|A bot has made a move, like @call@, @check@, @raise@ or @fold@|All bots|0|The name of the bot|
 ||||1|The move|
 ||||2|(Optional)The stake|
 |@NEXT_BET_ROUND@|A new bet round begins|All bots|||

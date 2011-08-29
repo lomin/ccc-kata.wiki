@@ -1,8 +1,10 @@
-If you practiced the CCC-Kata, the application flow of the Craftsmen Coding Contest will feel similar. The poker server sends messages to one or all bots about the state of the current poker round. This is the structure of the messages:
+h2. Messages that a CCC-Client receives
+
+The poker server sends messages to one or all bots about the state of the current poker round. This is the structure of the messages:
 
 @<table-id>:<round-index>:<info>[:parameter*]@
 
-where @<info>@ is one of {@NEW_GAME@, @DEAL@, @COLLECT_MOVE@, @MOVE@, @NEXT_BET_ROUND@, @WINNERS@, @SHUTDOWN@}.
+where @<info>@ is one of @NEW_GAME@, @DEAL@, @COLLECT_MOVE@, @MOVE@, @NEXT_BET_ROUND@, @WINNERS@, @SHUTDOWN@.
 
 The meaning of these tokens are explained in the following table:
 
@@ -13,3 +15,70 @@ The meaning of these tokens are explained in the following table:
 |@MOVE@|A bot has made a move, like call, check, raise or fold|All bots|1|The name of the bot|
 ||||2|The move|
 ||||3|(Optional) The stake|
+2: the name of the winning bots, separated by “:”
+
+3: the pocket cards of the winning bots, separated by “:”
+
+4: The winning hands, separated by “:”
+
+	All bots
+
+	SHUTDOWN
+
+	The game has stopped
+
+	
+
+
+
+	All bots
+
+	
+
+
+
+Here is an example of what messages would be sent to your bot named “hans_raiser”, if you would fight a bot named “calling-station”, given your bot would always raise and the calling-station would always call:
+<pre><code>
+tn10-0:503:NEW_GAME:hans_raiser:calling-station
+tn10-0:503:DEAL:6d
+tn10-0:503:DEAL:3h
+tn10-0:503:COLLECT_MOVE:9d3ce1a257a449589372416eb753d09a
+tn10-0:503:MOVE:hans_raiser:RAISE:30
+tn10-0:503:MOVE:calling-station:CALL:20
+tn10-0:503:NEXT_BET_ROUND
+tn10-0:503:DEAL:10d
+tn10-0:503:DEAL:6h
+tn10-0:503:DEAL:7s
+tn10-0:503:COLLECT_MOVE:faf4151b2d19416c8fc4e04c3a8eb4df
+tn10-0:503:MOVE:hans_raiser:RAISE:20
+tn10-0:503:MOVE:calling-station:CALL:20
+tn10-0:503:NEXT_BET_ROUND
+tn10-0:503:DEAL:10c
+tn10-0:503:COLLECT_MOVE:f9484a6f0fa9402cbbe6c820f3b28377
+tn10-0:503:MOVE:hans_raiser:RAISE:40
+tn10-0:503:MOVE:calling-station:CALL:40
+tn10-0:503:NEXT_BET_ROUND
+tn10-0:503:DEAL:2h
+tn10-0:503:COLLECT_MOVE:1a14d28239004475a2dbacae1e43afd4
+tn10-0:503:MOVE:hans_raiser:RAISE:40
+tn10-0:503:MOVE:calling-station:CALL:40
+tn10-0:503:WINNERS:280:calling-station:9d7h:10c10d7h7s
+... repeat ...
+tn10-0:871:SHUTDOWN
+</code></pre>
+
+h2. Messages that a CCC-Client can send
+
+This was about the messages that your bot receives. Now it is about how your bot can make a move (e.g. fold the cards). The server will only accept a message from your bot, after the server send the “COLLECT-MOVE”-Message. Then your bot can respond with a message, which follows this pattern:
+
+
+
+
+
+<uuid>:<move>
+
+
+
+
+
+The uuid must match the parameter of the “COLLECT-MOVE”-Message your bot received from the server. Move must be one of {“FOLD”, “CALL”, “CHECK”, “RAISE”}. If your bot will not respond within a given time frame, your bot folds.

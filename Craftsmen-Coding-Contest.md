@@ -1,1 +1,0 @@
-The CCC-Kata prepares you for the Craftsmen Coding Contest, but what is this exactly? Read on for the [rules][ccc_rules] and the [documentation][ccc_documentation].

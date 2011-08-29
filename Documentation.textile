@@ -14,28 +14,13 @@ The meaning of these tokens are explained in the following table:
 |@COLLECT_MOVE@|Your bot is asked to make a move|Only your bot|1|An UUID|
 |@MOVE@|A bot has made a move, like call, check, raise or fold|All bots|1|The name of the bot|
 ||||2|The move|
-||||3|(Optional) The stake|
-2: the name of the winning bots, separated by “:”
-
-3: the pocket cards of the winning bots, separated by “:”
-
-4: The winning hands, separated by “:”
-
-	All bots
-
-	SHUTDOWN
-
-	The game has stopped
-
-	
-
-
-
-	All bots
-
-	
-
-
+||||3|(Optional)The stake|
+|@NEXT_BET_ROUND@|A new bet round begins|All bots|||
+|@WINNERS@|Shows all winning bots|All bots|1|The pot size|
+||||2|The name of the winning bots, separated by @:@|
+||||3|The pocket cards of the winning bots, separated by @:@|
+||||4|The winning hands, separated by @:@|
+|@SHUTDOWN@|The server has been shut down|All bots|
 
 Here is an example of what messages would be sent to your bot named “hans_raiser”, if you would fight a bot named “calling-station”, given your bot would always raise and the calling-station would always call:
 <pre><code>

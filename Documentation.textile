@@ -1,0 +1,11 @@
+If you practiced the CCC-Kata, the application flow of the Craftsmen Coding Contest will feel similar. The poker server sends messages to one or all bots about the state of the current poker round. This is the structure of the messages:
+
+@<table-id>:<round-index>:<info>[:parameter*]@
+
+where @<info>@ is one of {@NEW_GAME@, @DEAL@, @COLLECT_MOVE@, @MOVE@, @NEXT_BET_ROUND@, @WINNERS@, @SHUTDOWN@}.
+
+The meaning of these tokens are explained in the following table:
+
+|_. info|_. Description|_. Parameters|_.Receiver|
+|@NEW_GAME@|A new game begins|The names of all bots, separated by @:@|All bots|
+|@DEAL@|Your bot is dealt one card|1: A card, like @Ah@|Only your bot|

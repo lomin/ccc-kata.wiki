@@ -54,16 +54,8 @@ tn10-0:871:SHUTDOWN
 
 h2. Messages that a CCC-Client can send
 
-This was about the messages that your bot receives. Now it is about how your bot can make a move (e.g. fold the cards). The server will only accept a message from your bot, after the server send the “COLLECT-MOVE”-Message. Then your bot can respond with a message, which follows this pattern:
+This was about the messages that your bot receives. Now it is about how your bot can make a move (e.g. fold the cards). The server will only accept a message from your bot, after the server send the @COLLECT-MOVE@-Message. Then your bot can respond with a message, which follows this pattern:
 
+@<uuid>:<move>@
 
-
-
-
-<uuid>:<move>
-
-
-
-
-
-The uuid must match the parameter of the “COLLECT-MOVE”-Message your bot received from the server. Move must be one of {“FOLD”, “CALL”, “CHECK”, “RAISE”}. If your bot will not respond within a given time frame, your bot folds.
+The uuid must match the parameter of the @COLLECT-MOVE@-Message your bot received from the server. Move must be one of @FOLD@, @CALL@, @CHECK@, @RAISE@. If your bot will not respond within a given time frame, your bot folds.

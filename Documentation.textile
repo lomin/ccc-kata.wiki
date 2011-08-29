@@ -8,8 +8,8 @@ The meaning of these tokens are explained in the following table:
 
 |_. Info|_. Description|_.Receiver|_. Parameter Index|_. Parameter|
 |@NEW_GAME@|A new game begins|All bots|n|The names of all bots, separated by @:@|
-|@DEAL@|Your bot is dealt one card|Only your bot|1| A card, like @Ah@|
-|@COLLECT_MOVE@|Your bot is asked to make a move|Only your bot|1| An UUID|
-|@MOVE@|A bot has made a move, like call, check, raise or fold|All bots|1| the name of the bot|
-||||2|the move|
-||||3|(optional) the stake|
+|@DEAL@|Your bot is dealt one card|Only your bot|1|A card, like @Ah@|
+|@COLLECT_MOVE@|Your bot is asked to make a move|Only your bot|1|An UUID|
+|@MOVE@|A bot has made a move, like call, check, raise or fold|All bots|1|The name of the bot|
+||||2|The move|
+||||3|(Optional) The stake|

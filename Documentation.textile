@@ -9,7 +9,7 @@ where @<info>@ is one of @NEW_GAME@, @DEAL@, @COLLECT_MOVE@, @MOVE@, @NEXT_BET_R
 The meaning of these tokens are explained in the following table:
 
 |_. @<info>@|_. Description|_.Receiver|_. Parameter Index|_. @<parameter>@|
-|@NEW_GAME@|A new game begins|All bots|0..n|The names of all bots, separated by @:@|
+|@NEW_GAME@|A new game begins|All bots|0..x|The names of all bots, separated by @:@|
 |@DEAL@|Your bot is dealt one card|Only your bot|0|A card, like @Ah@|
 |@COLLECT_MOVE@|Your bot is asked to make a move|Only your bot|0|An UUID|
 |@MOVE@|A bot has made a move, like @call@, @check@, @raise@ or @fold@|All bots|0|The name of the bot|
@@ -17,9 +17,9 @@ The meaning of these tokens are explained in the following table:
 ||||2|(Optional)The stake|
 |@NEXT_BET_ROUND@|A new bet round begins|All bots|||
 |@WINNERS@|Shows all winning bots|All bots|0|The pot size|
-||||1|The name of the winning bots, separated by @:@|
-||||2|The pocket cards of the winning bots, separated by @:@|
-||||3|The winning hands, separated by @:@|
+||||1..x|The name of the winning bots, separated by @:@|
+||||x+1..y|The pocket cards of the winning bots, separated by @:@|
+||||y+1..z|The winning hands, separated by @:@|
 |@SHUTDOWN@|The server has been shut down|All bots|
 
 h2. Example round
